@@ -23,7 +23,8 @@
   "scripts": {
     "lint": "eslint",
     "test": "mocha",
-    "ci-test": "mocha --reporter xunit --reporter-option output=mocha-results.xml"
+    "ci-test": "mocha --reporter xunit --reporter-option output=mocha-results.xml",
+    "test-transfer": "node --test \"test-transfer/*.test.mjs\""
   },
   "repository": {
     "type": "git",

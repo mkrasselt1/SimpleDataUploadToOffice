@@ -1,7 +1,7 @@
 const globals = require('globals');
 const { globalIgnores } = require('eslint/config');
 
-module.exports = [globalIgnores(["./*.*js", "!./privatebin.js"]), {
+module.exports = [globalIgnores(["./*.*js", "!./privatebin.js", "!./transfer*.js"]), {
     languageOptions: {
         globals: {
             ...globals.amd,
@@ -222,5 +222,12 @@ module.exports = [globalIgnores(["./*.*js", "!./privatebin.js"]), {
         "prefer-spread": 0,
         "prefer-template": 0,
         "require-yield": 0,
+    },
+}, {
+    // the file transfer pages and their tests are ES modules
+    files: ["transfer*.js", "test-transfer/*.mjs"],
+    languageOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
     },
 }];

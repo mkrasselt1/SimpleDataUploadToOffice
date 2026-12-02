@@ -12,7 +12,7 @@ use PrivateBin\I18n;
 <link rel="icon" type="image/png" href="img/favicon-32x32.png?<?php echo rawurlencode($VERSION); ?>" sizes="32x32" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?<?php echo rawurlencode($VERSION); ?>" />
 <link rel="stylesheet" href="css/transfer.css?<?php echo rawurlencode($VERSION); ?>" />
-<script type="application/json" id="config"><?php echo str_replace('</', '<\/', $CONFIG); ?></script>
+<script type="application/json" id="config"><?php echo $CONFIG; ?></script>
 <script type="module" src="js/transfer.js?<?php echo rawurlencode($VERSION); ?>"></script>
 </head>
 <body data-page="<?php echo htmlspecialchars($PAGE, ENT_QUOTES | ENT_HTML5, 'UTF-8'); ?>">

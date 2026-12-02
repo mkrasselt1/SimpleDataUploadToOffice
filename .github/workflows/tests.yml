@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions: {}
@@ -246,6 +246,41 @@ jobs:
       with:
         name: Test Results (Mocha)
         path: js/mocha-results.xml
+
+  Transfer:
+    name: File transfer end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: '22'
+
+    # no npm install needed, the tests only use Node.js built-ins
+    - name: Run end-to-end tests
+      run: >
+        node --test --test-reporter=spec --test-reporter-destination=stdout
+        --test-reporter=junit --test-reporter-destination=transfer-results.xml
+        "test-transfer/*.test.mjs"
+      working-directory: js
+
+    - name: Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: Test Results (Transfer)
+        path: js/transfer-results.xml
 
   event_file:
     name: "Event File"

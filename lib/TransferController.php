@@ -62,6 +62,15 @@ class TransferController
     const NOT_FOUND = 'Document does not exist, has expired or has been deleted.';
 
     /**
+     * input stream to use for request bodies
+     *
+     * @access private
+     * @static
+     * @var    string
+     */
+    private static $_inputStream = 'php://input';
+
+    /**
      * @access private
      * @var    Configuration
      */
@@ -157,6 +166,18 @@ class TransferController
     }
 
     /**
+     * override the request body stream, used in unit tests
+     *
+     * @access public
+     * @static
+     * @param  string $input
+     */
+    public static function setInputStream(string $input)
+    {
+        self::$_inputStream = $input;
+    }
+
+    /**
      * start an upload
      *
      * @access private
@@ -228,7 +249,7 @@ class TransferController
             throw new ApiError('Invalid data.', 400);
         }
         $max = $this->_chunkSize() + self::TAG_LENGTH;
-        $data = file_get_contents('php://input', false, null, 0, $max + 1);
+        $data = file_get_contents(self::$_inputStream, false, null, 0, $max + 1);
         $length = strlen((string) $data);
         if ($length < self::TAG_LENGTH || $length > $max) {
             throw new ApiError('Invalid data.', 400);
@@ -532,7 +553,8 @@ class TransferController
         $view = new View;
         $view->assign('NAME', $config['name']);
         $view->assign('PAGE', $page);
-        $view->assign('CONFIG', Json::encode($config));
+        // JSON_HEX_TAG: no < or > can end the script element or open a comment in it
+        $view->assign('CONFIG', json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         $view->assign('VERSION', Controller::VERSION . '-t1');
         $view->assign('NOTICE', $this->_conf->getKey('notice'));
         $view->draw('transfer');
@@ -726,7 +748,7 @@ class TransferController
     private function _jsonBody(): array
     {
         try {
-            $input = (string) file_get_contents('php://input', false, null, 0, 1048576);
+            $input = (string) file_get_contents(self::$_inputStream, false, null, 0, 1048576);
             $body = Json::decode($input);
         } catch (JsonException $e) {
             throw new ApiError('Invalid data.', 400);

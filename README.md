@@ -120,6 +120,19 @@ Die übrigen PrivateBin-Dateien sind unverändert geblieben, damit sich
 Upstream-Updates (`git fetch upstream`) leicht einspielen lassen. Die ursprüngliche
 PrivateBin-README liegt unter [doc/PrivateBin-README.md](doc/PrivateBin-README.md).
 
+## Tests
+
+GitHub Actions führt bei jedem Push alle Tests aus (`.github/workflows/tests.yml`):
+
+* **Ende-zu-Ende** (`js/test-transfer/`, nur Node.js ≥ 22 und PHP nötig, keine Pakete):
+  Verschlüsselung, Upload und Entschlüsselung gegen einen echten PHP-Server, Erkennung
+  manipulierter/vertauschter/abgeschnittener Blöcke, Download-Links, CLI, Mail-Import
+  (mit simuliertem IMAP-/SMTP-Server) und Benachrichtigung.
+  Lokal: `cd js && npm run test-transfer`
+* **PHP-API** (`tst/TransferControllerTest.php`) und die übernommenen PrivateBin-Tests:
+  `composer install && cd tst && ../vendor/bin/phpunit`
+* **PrivateBin-JavaScript** (Mocha) und ESLint: `cd js && npm ci && npm test && npx eslint .`
+
 ## Credits & Lizenz
 
 Dieses Projekt ist eine **veränderte Version von [PrivateBin](https://privatebin.info/)**

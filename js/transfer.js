@@ -311,7 +311,7 @@ function saveBlob (blob, name) {
 async function copyText (text, button) {
     try {
         await navigator.clipboard.writeText(text);
-    } catch (e) {
+    } catch {
         const field = button.parentElement.querySelector('input, textarea');
         if (field) {
             field.select();
@@ -784,7 +784,7 @@ const seen = {
     ids: (() => {
         try {
             return new Set(JSON.parse(localStorage.getItem('seen') || '[]'));
-        } catch (e) {
+        } catch {
             return new Set();
         }
     })(),
@@ -795,7 +795,7 @@ const seen = {
         this.ids.add(id);
         try {
             localStorage.setItem('seen', JSON.stringify(Array.from(this.ids).slice(-1000)));
-        } catch (e) {
+        } catch {
             // not persisted, that's fine
         }
     }
@@ -803,11 +803,11 @@ const seen = {
 
 async function ownerPage () {
     document.title = config.name + ' – ' + t('ownerTitle');
-    let owner = null;
+    let owner;
     try {
         owner = await keyStore.get();
-    } catch (e) {
-        owner = null;
+    } catch {
+        owner = null; // no IndexedDB (private window)
     }
     if (owner && owner.privateKey) {
         ownerMain(owner, true);
@@ -820,7 +820,7 @@ async function remember (owner) {
     try {
         await keyStore.set(owner);
         return true;
-    } catch (e) {
+    } catch {
         return false;
     }
 }
@@ -839,7 +839,7 @@ function ownerSetup (error = null) {
         let content;
         try {
             content = JSON.parse(await file.text());
-        } catch (e) {
+        } catch {
             ownerSetup(new core.TransferError('keyfile'));
             return;
         }
@@ -972,7 +972,7 @@ async function ownerMain (owner, stored) {
                 if (confirm(t('confirmForget'))) {
                     try {
                         await keyStore.clear();
-                    } catch (e) {
+                    } catch {
                         // nothing stored
                     }
                     ownerSetup();
@@ -997,7 +997,7 @@ async function inbox (owner, api, container) {
         container.replaceChildren(h('p', { class: 'info' }, t('inboxEmpty')), refresh);
         return;
     }
-    const cards = await Promise.all(transfers.map(record => transferCard(owner, api, record, container)));
+    const cards = await Promise.all(transfers.map(record => transferCard(owner, api, record)));
     container.replaceChildren(refresh, ...cards);
 }
 
@@ -1013,7 +1013,7 @@ function senderLine (sender) {
     );
 }
 
-async function transferCard (owner, api, record, container) {
+async function transferCard (owner, api, record) {
     const card = h('article', { class: 'card' });
     const meta = [formatDate(record.meta.created * 1000)];
     const badges = [];

@@ -58,7 +58,7 @@ export const base64 = {
 
 export const base64url = {
     encode (bytes) {
-        return base64.encode(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return base64.encode(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/[=]+$/, '');
     },
     decode (text) {
         const padded = text.replace(/-/g, '+').replace(/_/g, '/');
@@ -153,7 +153,7 @@ export async function encrypt (key, iv, data) {
 export async function decrypt (key, iv, data) {
     try {
         return new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv }, key, data));
-    } catch (e) {
+    } catch {
         throw new TransferError('decrypt');
     }
 }
@@ -297,7 +297,7 @@ export async function loadOwner (file, password = '') {
         const key = await passwordKey(password, base64.decode(p.salt), p.iterations);
         try {
             secret = await openJson(key, p, base64.decode(p.iv));
-        } catch (e) {
+        } catch {
             throw new TransferError('password');
         }
     }
@@ -343,7 +343,7 @@ export class Api {
             let message = 'HTTP ' + response.status;
             try {
                 message = (await response.json()).message || message;
-            } catch (e) {
+            } catch {
                 // keep generic message
             }
             throw new TransferError(message, response.status);

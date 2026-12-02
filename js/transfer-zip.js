@@ -47,7 +47,7 @@ export class ZipWriter {
     }
 
     uniqueName (name) {
-        let clean = String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^\.+/, '_') || 'datei';
+        let clean = String(name).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^\.+/, '_') || 'datei';  // eslint-disable-line no-control-regex
         if (this.names.has(clean.toLowerCase())) {
             const dot = clean.lastIndexOf('.');
             const stem = dot > 0 ? clean.slice(0, dot) : clean;
