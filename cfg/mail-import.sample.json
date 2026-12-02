@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to cfg/mail-import.json (or anywhere outside the web root and pass --config). Contains passwords: keep it private.",
+  "server": "https://transfer.example.com/",
+  "key": "",
+  "stateFile": "data/mail-import-state.json",
+  "mailboxes": [
+    {
+      "host": "mail.your-server.de",
+      "port": 993,
+      "secure": "ssl",
+      "user": "info@example.com",
+      "pass": "",
+      "folder": "INBOX",
+      "initial": "new",
+      "onlyExternal": true,
+      "internalDomains": ["example.com"],
+      "requireAttachments": true,
+      "includeEml": false,
+      "after": "move",
+      "archiveFolder": "Transfer-Archiv",
+      "hideArchive": true
+    }
+  ]
+}

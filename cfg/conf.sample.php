@@ -5,7 +5,7 @@
 
 [main]
 ; (optional) set a project name to be displayed on the website
-; name = "PrivateBin"
+name = "SimpleDataUploadToOffice"
 
 ; The full URL, with the domain name and directories that point to the
 ; PrivateBin files, including an ending slash (/). This URL is essential to
@@ -310,3 +310,61 @@ dir = PATH "data"
 ; these for all js files used. See:
 ; https://github.com/PrivateBin/PrivateBin/wiki/FAQ#user-content-how-to-make-privatebin-work-when-i-have-changed-some-javascript-files
 ;js/privatebin.js = "sha512-[…]"
+
+[transfer]
+; SimpleDataUploadToOffice: zero knowledge file transfer to the owner.
+; Open "?owner" in your browser (e.g. https://transfer.example.com/?owner),
+; choose "Create new key" and copy the two lines shown there in here. The key
+; file that gets downloaded is the only way to open received files - keep it
+; safe and make a backup.
+; owner_public_key = ""
+; owner_token_hash = ""
+
+; allow uploaders to create download links (anyone with the link can download),
+; set to false so only the owner client can create links
+public_links = true
+
+; maximum size of all files of one transfer together, in bytes (default: 2 GiB)
+maxsize = 2147483648
+
+; maximum number of files per transfer
+maxfiles = 100
+
+; ask uploaders for name and e-mail address: required, optional or off
+; (stored encrypted together with the files, the server never sees them)
+sender = "required"
+
+; only accept these file types, checked by content (not by file name) in the
+; browser of the uploader and again when the owner opens a file. Comma separated:
+; image (jpg, png, gif, webp, heic, tiff), pdf, docx, xlsx, pptx,
+; doc (legacy .doc/.xls/.ppt), eml (e-mails). Empty = everything allowed.
+; allowed_types = "image,pdf,docx"
+
+; how long transfers to the owner are kept, a key of [expire_options]
+inbox_expire = "1month"
+
+; bytes per upload request, the webserver must accept request bodies of this
+; size + 16 bytes (nginx: client_max_body_size 5m; PHP: post_max_size 5M)
+; chunksize = 4194304
+
+; unfinished uploads are removed after this many seconds
+; pending_timeout = 86400
+
+; directory for the encrypted file contents, should not be served by the webserver
+; dir = PATH "data/blobs"
+
+[notify]
+; e-mail notification about new uploads. The server can't read sender or file
+; names, so the mail only contains the number and size of the files and the
+; link to the inbox. Leave "to" empty to disable.
+; to = "info@example.com"
+; from = "transfer@example.com"
+; subject = "Neue Dateien empfangen"
+
+; SMTP server; if empty, PHP's mail() is used
+; smtp_host = "smtp.example.com"
+; smtp_port = 587
+; tls = STARTTLS (port 587), ssl = implicit TLS (port 465), none = unencrypted
+; smtp_secure = "tls"
+; smtp_user = "transfer@example.com"
+; smtp_pass = ""

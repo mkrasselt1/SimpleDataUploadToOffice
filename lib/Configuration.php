@@ -98,6 +98,44 @@ class Configuration
         'model_options' => [
             'dir' => 'data',
         ],
+        'transfer' => [
+            // base64 encoded raw P-256 public key of the owner client
+            'owner_public_key' => '',
+            // sha256 hex digest of the owner access token
+            'owner_token_hash' => '',
+            // allow uploaders to create download links instead of sending to the owner
+            'public_links'     => true,
+            // maximum total size of all files in a single transfer, in bytes
+            'maxsize'          => 2147483648,
+            // maximum number of files per transfer
+            'maxfiles'         => 100,
+            // plaintext bytes per encrypted upload request, webserver body limits must allow this + 16 bytes
+            'chunksize'        => 4194304,
+            // key of [expire_options] used for transfers to the owner
+            'inbox_expire'     => '1month',
+            // seconds after which unfinished uploads are discarded
+            'pending_timeout'  => 86400,
+            // name and e-mail of the sender on uploads to the owner: required, optional or off
+            'sender'           => 'required',
+            // comma separated file type categories detected by content, empty allows everything:
+            // image, pdf, docx, xlsx, pptx, doc (legacy Office), eml
+            'allowed_types'    => '',
+            // directory for the encrypted file contents
+            'dir'              => 'data' . DIRECTORY_SEPARATOR . 'blobs',
+        ],
+        'notify' => [
+            // e-mail address that is notified about new uploads, empty to disable
+            'to'          => '',
+            'from'        => '',
+            'subject'     => 'Neue Dateien empfangen',
+            // SMTP server, PHP mail() is used if empty
+            'smtp_host'   => '',
+            'smtp_port'   => 587,
+            // tls (STARTTLS), ssl (implicit TLS) or none
+            'smtp_secure' => 'tls',
+            'smtp_user'   => '',
+            'smtp_pass'   => '',
+        ],
         'yourls' => [
             'signature' => '',
             'apiurl'    => '',

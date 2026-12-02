@@ -42,3 +42,7 @@ tst/.phpunit.result.cache
 .c9
 /.idea/
 *.iml
+
+# SimpleDataUploadToOffice mail import
+!cfg/mail-import.sample.json
+!bin/.htaccess
