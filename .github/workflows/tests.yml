@@ -28,6 +28,7 @@ jobs:
     # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs#handling-failures
     continue-on-error: "${{ matrix.experimental }}"
     strategy:
+      fail-fast: false
       matrix:
         php-versions: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         experimental: [false]
@@ -111,6 +112,19 @@ jobs:
     # testing
     - name: Run unit tests
       run: ../vendor/bin/phpunit --no-coverage --log-junit results.xml
+      working-directory: tst
+
+    # failing tests as annotations, visible on the run page without opening the log
+    - name: Annotate failed tests
+      if: failure()
+      run: |
+        python3 - <<'EOF'
+        import xml.etree.ElementTree as ET
+        for case in ET.parse('results.xml').iter('testcase'):
+            for problem in list(case.findall('failure')) + list(case.findall('error')):
+                text = (problem.text or '').strip().replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+                print('::error title=%s::%s' % (case.get('class', '') + '::' + case.get('name', ''), text[:1500]))
+        EOF
       working-directory: tst
 
     - name: Upload Test Results
