@@ -28,6 +28,7 @@ class TransferControllerTest extends TestCase
         ServerSalt::setStore($this->_data);
         TrafficLimiter::setStore($this->_data);
         $this->_ownerKey = base64_encode("\x04" . random_bytes(64));
+        Helper::confBackup();
         $this->configure();
     }
 
@@ -44,7 +45,6 @@ class TransferControllerTest extends TestCase
      */
     public function configure(array $transfer = [], array $main = [])
     {
-        Helper::confBackup();
         $options = parse_ini_file(CONF_SAMPLE, true);
         $options['model_options']['dir'] = $this->_path;
         $options['traffic']['limit'] = 0;
